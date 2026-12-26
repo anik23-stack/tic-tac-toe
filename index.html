@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11132b">
+  <title>Welcome to Three in a Row</title>
+  <link rel="stylesheet" href="festive.css">
+  <link id="welcome-style" rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <audio id="music" preload="auto" loop src="holiday.mp3"></audio>
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wishes">
+    <div class="wish christmas">
+      <svg class="emblem" aria-hidden="true"><use href="#bell"/></svg>
+      <p class="shine">Merry <br>Christmas</p>
+      <div class="flourish" aria-hidden="true">✦</div>
+      <svg class="trinket" aria-hidden="true"><use href="#bauble"/></svg>
+      <svg class="crystal" aria-hidden="true"><use href="#flake"/></svg>
+    </div>
+    <div class="wish new-year">
+      <svg class="emblem" aria-hidden="true"><use href="#ring"/></svg>
+      <p class="shine">Happy <br>New Year</p>
+      <div class="flourish" aria-hidden="true">✦</div>
+      <svg class="trinket" aria-hidden="true"><use href="#gift"/></svg>
+      <svg class="crystal" aria-hidden="true"><use href="#flake"/></svg>
+    </div>
+  </div>
+  <main class="welcome-card">
+    <svg class="crest" viewBox="0 0 220 96" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-width="12">
+        <path stroke="#ff767c" d="M54 37l46 39M94 33L58 80"/>
+        <circle stroke="#7ce6ce" cx="148" cy="56" r="25"/>
+      </g>
+      <path fill="#e83f55" d="M49 36Q63 -9 97 15L78 17L90 30Z"/>
+      <path d="M49 37L88 29" stroke="ivory" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="97" cy="15" r="7" fill="ivory"/>
+      <path fill="#ffcf67" d="M148 9l4 10 11 1-9 7 3 11-9-6-10 6 3-11-9-7 12-1Z"/>
+      <path class="stars" fill="#fff2b8" d="M20 43l3 12 10 3-10 3-3 12-3-12-10-3 10-3ZM195 22l3 12 10 3-10 3-3 12-3-12-10-3 10-3Z"/>
+    </svg>
+    <h1>Three in a Row<span>.</span></h1>
+    <p class="intro">One board. Two players. Make your mark.</p>
+    <form id="welcome-form" action="game.html" method="get">
+      <label for="player">Your name · X</label>
+      <input id="player" name="player" type="text" maxlength="32" autocomplete="nickname" placeholder="Your name" required>
+      <label for="opponent">Second player · O <small>(optional)</small></label>
+      <input id="opponent" name="opponent" type="text" maxlength="32" autocomplete="off" placeholder="Guest">
+      <button class="start-button" type="submit">
+        <span>Start playing</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
+      </button>
+    </form>
+    <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg>
+      <span>Sound on</span>
+    </button>
+    <p class="keyboard-hint">Press Enter to jump in</p>
+  </main>
+  <div id="cut" hidden>
+    <div class="reel" aria-hidden="true">
+      <b>×</b><b>○</b>
+      <div class="photo" data-photo="photos/1.jpg" style="--delay: .95s; --angle: -6deg; --sky: #9d355b">
+        <svg><use href="#bell"/></svg>
+      </div>
+      <div class="photo" data-photo="photos/2.jpg" style="--delay: 2.95s; --angle: 5deg; --sky: #157485">
+        <svg><use href="#gift"/></svg>
+      </div>
+      <div class="photo" data-photo="photos/3.jpg" style="--delay: 4.95s; --angle: -4deg; --sky: #6647aa">
+        <svg><use href="#bauble"/></svg>
+      </div>
+      <div class="photo" data-photo="photos/4.jpg" style="--delay: 6.95s; --angle: 6deg; --sky: #325895">
+        <svg><use href="#ring"/></svg>
+      </div>
+    </div>
+    <div class="sides" aria-hidden="true">
+      <div class="wing">
+        <svg><use href="#bell"/></svg>
+        <span class="shine">WELCOME</span>
+        <div class="flourish">✦</div>
+      </div>
+      <div class="wing">
+        <svg><use href="#ring"/></svg>
+        <strong class="shine" dir="auto"></strong>
+        <div class="flourish">✦</div>
+      </div>
+    </div>
+    <div class="finale">
+      <div class="flourish" aria-hidden="true">✦</div>
+      <span>Welcome</span>
+      <strong class="shine" dir="auto"></strong>
+      <div class="flourish" aria-hidden="true">✦</div>
+    </div>
+    <button id="skip" type="button">Skip intro ›</button>
+  </div>
+  <script src="festive.js"></script>
+  <script src="script.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

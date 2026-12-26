@@ -1,0 +1,19 @@
+@font-face{font-family:Vibes;src:url(fonts/great-vibes.woff2)}
+@font-face{font-family:Cinzel;src:url(fonts/cinzel.woff2)}
+
+.snow{position:fixed;inset:-180px 0 0;pointer-events:none;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#ffe6a973 1.6px,transparent 2.6px);background-position:0 0,41px 46px;background-size:91px 90px,163px 180px;animation:drift 12s linear infinite}
+@keyframes drift{to{transform:translateY(180px)}}
+@keyframes shine{65%,100%{background-position:0 0}}
+@keyframes bob{to{transform:translateY(-5px) rotate(-3deg)}}
+.shine{
+ background:linear-gradient(105deg,#ffc36a 30%,#ffeda8 43%,white 50%,#ffeda8 57%,#ffc36a 70%) 100% 0/300% 100%;
+ background-clip:text;color:transparent;animation:shine 4s ease-in-out infinite
+}
+.glint{position:absolute;color:#fff1be;line-height:1;animation:glitter 1.9s ease-in-out infinite;pointer-events:none}
+@keyframes glitter{
+ 0%,100%{transform:scale(.32) rotate(-25deg);opacity:.22}
+ 55%{transform:scale(1.1) rotate(25deg);opacity:1;text-shadow:0 0 14px #ffca51}
+}
+@keyframes sway{from{transform:translateY(6px) rotate(-13deg)}to{transform:translateY(-10px) rotate(12deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.symbols{position:absolute}
