@@ -17,3 +17,18 @@
 @keyframes sway{from{transform:translateY(6px) rotate(-13deg)}to{transform:translateY(-10px) rotate(12deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 .symbols{position:absolute}
+
+a.hub-link{
+ position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:9px;
+ width:fit-content;margin:17px auto 0;padding:10px 18px;border-radius:30px;
+ font:600 15px/1.4 system-ui,sans-serif;color:#ffde9d;background:#141934d9;
+ border:1px solid #ffdd984f;text-decoration:none;transition:transform .25s,color .25s,box-shadow .25s
+}
+a.hub-link svg{color:#83f5db}
+a.hub-link:hover,a.hub-link:focus-visible{color:#fff3cf;transform:translateY(-2px);box-shadow:0 0 18px #ffce782f}
+@media(prefers-reduced-motion:reduce){a.hub-link{transition:none}}
+#game nav .hub-link{margin:0}
+@media(max-width:650px){
+ #game nav{flex-wrap:wrap}
+ #game nav .hub-link{order:3;flex-basis:100%;padding:7px 12px;font-size:14px}
+}
