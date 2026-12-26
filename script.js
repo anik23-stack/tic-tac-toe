@@ -1,7 +1,7 @@
 // Keep sibling projects connected even when opened directly from disk.
 function hubButton(){
  const template=document.createElement('template')
- template.innerHTML=`<a class="hub-link" href="https://winter-game-hub-67vxb.divineridge8192.chatgpt.site/"><svg viewBox="0 0 32 26" width="24" height="21" aria-hidden="true"><path fill="currentColor" d="M9 4h14q5 0 7 11l1 5q0 6-6 3l-5-5h-8l-5 5q-6 3-6-3l1-5Q4 4 9 4Z"/><path stroke="#151b38" stroke-width="2.4" stroke-linecap="round" d="M7 11h6m-3-3v6m11-1h.1m3.2-4h.1"/></svg>Back to Game Hub</a>`
+ template.innerHTML=`<a class="hub-link" href="https://anik23-stack.github.io/game-hub/"><svg viewBox="0 0 32 26" width="24" height="21" aria-hidden="true"><path fill="currentColor" d="M9 4h14q5 0 7 11l1 5q0 6-6 3l-5-5h-8l-5 5q-6 3-6-3l1-5Q4 4 9 4Z"/><path stroke="#151b38" stroke-width="2.4" stroke-linecap="round" d="M7 11h6m-3-3v6m11-1h.1m3.2-4h.1"/></svg>Back to Game Hub</a>`
  const link=template.content.firstElementChild
  if(location.protocol==='file:')link.href='../Game%20Hub/index.html'
  return link
