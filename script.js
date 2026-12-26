@@ -62,7 +62,8 @@ function openGame(x,o,soundOn,fromWelcome=false){
     <h2 id="rank-title" class="shine">Leaderboard</h2>
     <div class="legend"><span>Rank</span><span>Player</span><span>Wins</span></div>
     <ol aria-live="polite"></ol>
-    <p class="saved"></p>
+    <p class="saved" role="status"></p>
+    <a class="public-link" target="_blank" rel="noopener noreferrer" href="${leaderboardURL}">View public leaderboard</a>
    </aside>
   </div>
   <div class="victory" hidden aria-hidden="true"><div class="winner"></div><strong class="shine">You WON</strong></div>`
@@ -80,25 +81,28 @@ function openGame(x,o,soundOn,fromWelcome=false){
  const ids={X:x?'name:'+playerKey(x):'guest-x',O:o?'name:'+playerKey(o):'guest-o'}
  const match=JSON.stringify([playerKey(x),playerKey(o)])
  const data=readSave(gamesKey,{boards:{},scores:[]})
- const scores=data.scores
- for(const side of ['X','O']){
-  if(!scores.some(item=>item.id===ids[side])){
-   scores.push({id:ids[side],name:names[side],wins:0})
-  }
- }
+ let scores=readSave(publicCache,[])
  const freshBoard=()=>Array(9).fill('')
  let moves=data.boards[match] || freshBoard()
  const complete=()=>Boolean(winningLine(moves)) || moves.every(Boolean)
  if(fromWelcome && complete())moves=freshBoard()
  const turn=()=>moves.filter(Boolean).length%2?'O':'X'
+ let syncStatus='Connecting…',localSaved=true
+ function updateStatus(){
+  saved.textContent=syncStatus+(localSaved?'':' · Board not saved locally')
+ }
  function persist(){
   data.boards[match]=moves
-  const ok=save(gamesKey,data) && saveProfile(x,o,!soundOn)
-  saved.textContent=ok?'✓  Game and wins saved on this browser':'Storage unavailable · Playing without saving'
+  localSaved=save(gamesKey,data) && saveProfile(x,o,!soundOn)
+  updateStatus()
  }
 
+ let shown=''
  function showScores(winner){
-  scores.sort((a,b)=>b.wins-a.wins || a.name.localeCompare(b.name))
+  if(winner)scores.sort((a,b)=>b.wins-a.wins || a.name.localeCompare(b.name))
+  const snapshot=JSON.stringify(scores)
+  if(snapshot===shown)return
+  shown=snapshot
   results.replaceChildren()
   scores.forEach(({name,wins,id},i)=>{
    const row=document.createElement('li')
@@ -194,7 +198,9 @@ function openGame(x,o,soundOn,fromWelcome=false){
    tone(side==='X'?523:392)
    if(winningLine(moves)){
     // Only a new move can earn a win. Rendering a saved board never scores.
-    scores.find(item=>item.id===ids[side]).wins++
+    const entry=scores.find(item=>item.id===ids[side])
+    if(entry)entry.wins++
+    else scores.push({id:ids[side],name:names[side],wins:1})
     showScores(ids[side])
     celebrate(side)
    }else if(complete()){
@@ -203,6 +209,7 @@ function openGame(x,o,soundOn,fromWelcome=false){
    }
    persist()
    render()
+   if(complete())publishRound(x,o,moves)
   }
   board.append(cell)
   return cell
@@ -237,6 +244,14 @@ function openGame(x,o,soundOn,fromWelcome=false){
  }
  updateSound()
  showScores()
+ watchLeaderboard(latest=>{
+  if(pendingRounds.size)return
+  scores=latest
+  showScores()
+ },message=>{
+  syncStatus=message
+  updateStatus()
+ })
  persist()
  render()
 }

@@ -141,3 +141,5 @@ label small{font-weight:500;color:#b7bad7}
  form{gap:7px}
  input,#opponent{min-height:44px}
 }
+.keyboard-hint:has(a){display:block;font-size:14px}
+.keyboard-hint a{color:#94f1df;text-underline-offset:4px}

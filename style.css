@@ -163,3 +163,9 @@ li:first-child span:last-child{color:#ffdd8a}
  ol{height:auto;max-height:280px;min-height:0}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.public-link{color:#94f1df;margin-top:5px;font-size:14px;text-underline-offset:4px}
+.public-link:hover{color:#ffdc8b}
+#leaderboard ol:empty::before{
+ content:"Finish a round to see the first scores here.";
+ display:block;padding:28px 12px;color:#c2cada;font-weight:500
+}

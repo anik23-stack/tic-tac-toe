@@ -40,7 +40,7 @@
       <path class="stars" fill="#fff2b8" d="M20 43l3 12 10 3-10 3-3 12-3-12-10-3 10-3ZM195 22l3 12 10 3-10 3-3 12-3-12-10-3 10-3Z"/>
     </svg>
     <h1>Three in a Row<span>.</span></h1>
-    <p class="intro">One board. Two players. Make your mark.</p>
+    <p class="intro">Use nicknames. Names and wins are public.</p>
     <form id="welcome-form" action="game.html" method="get">
       <label for="player">Your name · X</label>
       <input id="player" name="player" type="text" maxlength="32" autocomplete="nickname" placeholder="Your name" required>
@@ -55,7 +55,7 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg>
       <span>Sound on</span>
     </button>
-    <p class="keyboard-hint">Press Enter to jump in</p>
+    <p class="keyboard-hint"><a href="https://three-in-a-row-scores-zka683.divineridge8192.chatgpt.site" target="_blank" rel="noopener noreferrer">View public leaderboard</a></p>
   </main>
   <div id="cut" hidden>
     <div class="reel" aria-hidden="true">
@@ -94,7 +94,8 @@
     <button id="skip" type="button">Skip intro ›</button>
   </div>
   <script src="festive.js"></script>
-  <script src="script.js"></script>
+  <script src="scores.js"></script>
+<script src="script.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>
