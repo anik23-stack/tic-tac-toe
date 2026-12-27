@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#11132b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='28' font-size='30' fill='%23ffdc85'%3E⭕%3C/text%3E%3C/svg%3E">
   <title>Welcome to Three in a Row</title>
   <link rel="stylesheet" href="festive.css">
   <link id="welcome-style" rel="stylesheet" href="welcome.css">
@@ -41,16 +42,35 @@
     </svg>
     <h1>Three in a Row<span>.</span></h1>
     <p class="intro">Use nicknames. Names and wins are public.</p>
+    <div class="modes" role="group" aria-label="Play mode">
+      <button type="button" data-mode="local" aria-pressed="true">Same device</button>
+      <button type="button" data-mode="create" aria-pressed="false">Create room</button>
+      <button type="button" data-mode="join" aria-pressed="false">Join room</button>
+    </div>
     <form id="welcome-form" action="game.html" method="get">
       <label for="player">Your name · X</label>
       <input id="player" name="player" type="text" maxlength="32" autocomplete="nickname" placeholder="Your name" required>
       <label for="opponent">Second player · O <small>(optional)</small></label>
       <input id="opponent" name="opponent" type="text" maxlength="32" autocomplete="off" placeholder="Guest">
+      <label for="code" hidden>Room code</label>
+      <input id="code" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" placeholder="6 characters" hidden>
+      <fieldset id="symbol-choice" hidden>
+        <legend>Your symbol</legend>
+        <label><input type="radio" name="symbol" value="X" checked><b>X</b></label>
+        <label><input type="radio" name="symbol" value="random">Random</label>
+        <label><input type="radio" name="symbol" value="O"><b>O</b></label>
+      </fieldset>
+      <label id="time-choice" hidden>Time per player
+        <select id="minutes"></select>
+      </label>
+      <p id="room-tip" hidden></p>
       <button class="start-button" type="submit">
         <span>Start playing</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5"/></svg>
       </button>
     </form>
+    <p id="room-error" role="alert" hidden></p>
+    <button type="button" id="resume-room" hidden></button>
     <button id="sound-toggle" class="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg>
       <span>Sound on</span>
@@ -95,7 +115,12 @@
   </div>
   <script src="festive.js"></script>
   <script src="scores.js"></script>
-<script src="script.js"></script>
+  <script src="match.js"></script>
+  <script src="script.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script src="rooms.js"></script>
+  <script src="chat.js"></script>
+  <script src="online.js"></script>
   <script src="welcome.js"></script>
 </body>
 </html>

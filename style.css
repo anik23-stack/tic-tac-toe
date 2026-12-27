@@ -149,7 +149,7 @@ li:first-child span:last-child{color:#ffdd8a}
 }
 .victory strong{animation:shine 2.1s infinite,markIn .6s .1s backwards}
 @media(max-width:1180px){.sky svg{display:none}}
-@media(max-width:750px){
+@media(max-width:800px){
  body{padding:16px 12px 32px}
  #game{width:min(100%,470px)}
  .panels{grid-template-columns:minmax(0,1fr);gap:18px}
@@ -168,4 +168,153 @@ li:first-child span:last-child{color:#ffdd8a}
 #leaderboard ol:empty::before{
  content:"Finish a round to see the first scores here.";
  display:block;padding:28px 12px;color:#c2cada;font-weight:500
+}
+
+.minor{
+ background:#ffffff0e;border:1px solid #ffffff33;border-radius:26px;padding:10px 16px;font-size:.92rem;
+ transition:background .2s,transform .2s
+}
+.minor:disabled{cursor:default;opacity:.45}
+.minor:enabled:hover{background:#ffffff20;transform:translateY(-2px)}
+dialog{width:min(94vw,450px);border:1px solid #ffe6aa85;border-radius:24px;background:#282342;padding:24px;text-align:center}
+dialog::backdrop{background:#08081fba;backdrop-filter:blur(5px)}
+#room-bar{width:100%;position:relative;z-index:2}
+.invite-controls button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px}
+.invite-controls svg{width:18px;height:18px;flex:none}
+#show-qr{color:#a1f4df}
+#toggle-chat,#close-chat{display:none}
+#qr-dialog{width:min(90vw,340px);padding:22px}
+#qr-dialog h3{color:#ffde95;font-size:1.35rem;margin-bottom:14px}
+#qr-dialog img{display:block;width:min(100%,228px,48svh);height:auto;image-rendering:pixelated;border-radius:12px;margin:auto}
+#qr-dialog p{font-size:.95rem;color:#dedcf1}
+#qr-dialog b{color:#ffde95;letter-spacing:.1em}
+#qr-dialog button{padding-inline:32px}
+.invite-controls,#proposal:not([hidden]){display:flex;justify-content:center;align-items:center;gap:10px}
+.invite-controls button{padding:7px 14px;font-size:.89rem}
+#copy-code{font:800 1.1rem monospace;letter-spacing:.11em;color:#ffe397;border-color:#fbd08888}
+#connection{font-size:.9rem;color:#9fffee;margin-top:6px}
+#connection.warning{color:#ffcf94}
+#proposal{margin-top:9px;color:#ffde95;flex-wrap:wrap}
+#proposal button{padding:7px 12px;background:#84eddb;color:#17162e;border-radius:18px;font-size:.9rem}
+#proposal #decline{background:#ffffff18;color:#fff}
+.online .play{gap:10px}
+.online .minor[hidden],.online #reset[hidden]{display:none}
+.online #reset:disabled{opacity:.5;cursor:default}
+@media(max-width:750px){
+ .invite-controls button{padding:7px 10px;font-size:.83rem}
+ .online #room-bar{font-size:.9rem}
+}
+
+#chat{padding:14px 18px;text-align:left;min-height:0}
+#chat:not([hidden]){display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+.chat-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#chat h2{margin:0;font:750 1rem system-ui;color:#a1f4df}
+#chat p{font-size:.85rem;margin:0;color:#dcd9ef}
+#chat [role=log]{overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin;overscroll-behavior:contain;font:500 .94rem/1.5 system-ui}
+#chat [role=log]:empty::before{content:"Say hello to your opponent.";color:#bdbbd6}
+#chat [role=log] div+div{margin-top:3px}
+#chat input{width:0}
+#chat form button:disabled{opacity:.5;cursor:wait}
+#chat b{color:#ffdd97}
+#chat form:not([hidden]){display:flex;gap:6px}
+#chat input{min-width:0;flex:1;border-radius:12px;padding:9px 12px;border:1px solid #ffffff44;background:#131532;color:white;font:1rem system-ui}
+#chat form button{color:#161633;background:#86eddb;font-size:.9rem;border-radius:12px;padding:8px 12px}
+#chat input:focus-visible{outline:2px solid #86eddb}
+@media(max-width:800px){
+ .online .invite-controls{gap:6px}
+ .online .invite-controls button{padding:7px 10px;min-height:40px}
+ #show-qr span,#invite span{display:none}
+ #invite{text-transform:capitalize}
+ #toggle-chat:not([hidden]){display:inline-flex;position:relative;color:#a1f4df}
+ #toggle-chat[aria-expanded=true]{background:#86eddb;color:#161633}
+ #toggle-chat.unread::after{content:"";position:absolute;right:0;top:0;width:10px;height:10px;border-radius:50%;background:#ffb979;box-shadow:0 0 0 2px #302e55}
+ #room-bar #chat:not(.expanded){display:none}
+ #room-bar #chat.expanded{
+  position:absolute;inset:46px 0 auto;height:clamp(165px,32svh,265px);padding:10px 12px 14px;
+  background:#171936ef;backdrop-filter:blur(14px);border-color:#99f5e674;animation:none;
+  box-shadow:0 12px 36px #080a28aa
+ }
+ #close-chat{display:block;background:transparent;color:#fff;font:1.6rem/1 system-ui;width:36px;height:36px}
+ #chat p{font-size:.8rem}
+ #chat-preview:not([hidden]){
+  display:block;overflow-wrap:anywhere;
+  position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  width:min(90vw,420px);text-align:left;padding:12px 16px;border-radius:18px;
+  color:white;background:#191a3fd4;backdrop-filter:blur(12px);border:1px solid #abffee77;
+  box-shadow:0 8px 25px #06092666;font:500 .95rem/1.45 system-ui
+ }
+ #chat-preview span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #chat-preview b{color:#ffdc93}
+}
+@media(max-width:420px){
+ .online .invite-controls button{font-size:.83rem;padding-inline:8px;gap:4px}
+ .online #copy-code{font-size:.94rem;letter-spacing:.06em}
+ #toggle-chat span{display:none}
+ #toggle-chat,#show-qr{width:40px}
+}
+@media(max-width:350px){
+ .online .invite-controls{gap:4px}
+ .online .invite-controls button{padding-inline:5px}
+ .online #copy-code{letter-spacing:0}
+ #chat .chat-heading{gap:2px}
+ #chat h2{font-size:.9rem}
+}
+
+@media(min-width:801px){body:has(.online){padding-block:10px}}
+/* The room board controls the height of the desktop sidebar. */
+#game.online{width:min(100%,930px)}
+.online nav{justify-content:flex-start}
+#game.online nav .hub-link{order:2;margin-left:auto}
+.online h1{margin:0 0 10px;font-size:clamp(42px,6svh,62px)}
+.online .panels{grid-template-columns:1.4fr 1fr;gap:18px}
+.online .play{grid-template-columns:minmax(0,1fr);padding:18px}
+.online section{width:min(100%,max(290px,45svh));grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
+.online #status{font-size:1.1rem;max-width:100%;min-height:30px;gap:5px}
+.online #status svg{width:28px}
+.online #status span,.players span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.players,.options{display:flex;gap:10px;justify-content:center;width:100%}
+.players>div{background:#1617397a;border:1px solid #ffffff2c;border-radius:16px;min-width:0;flex:1;display:flex;align-items:center;gap:5px;padding:5px 9px 5px 5px;font-size:.94rem}
+.players b,.players svg{display:block;width:28px;flex:none}
+.players .current{border-color:#86eddb;background:#86eddb18}
+.players [data-side=X].current{border-color:#ff948b;background:#ff948b18}
+.players strong{margin-left:auto;font-size:1.06rem;font-variant-numeric:tabular-nums}
+.urgent,#resign,#confirm-resign{color:#ffaca1}
+.options{margin-top:10px;min-height:44px}
+.options:has(#resign[hidden]){visibility:hidden}
+.online:has(#reset:not([hidden])) .options{display:none}
+.online #reset{padding:9px 22px}
+.online .sidebar{min-width:0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.online #leaderboard{min-height:0;padding:18px 22px}
+.online .trophy{width:54px}
+.online #rank-title{margin:0 0 12px;font-size:1.55rem}
+.online .saved{margin:8px 0 0}
+.online #leaderboard li{min-height:44px;padding-block:6px}
+.online #leaderboard ol{min-height:0}
+@media(min-width:801px){
+ .online .sidebar{contain:size;min-height:0;grid-template-rows:minmax(0,1fr)}
+ .online .sidebar:has(#chat:not([hidden])){grid-template-rows:clamp(165px,26svh,240px) minmax(0,1fr)}
+}
+@media(max-width:920px){
+ .online .invite-controls{gap:6px}
+ .online .invite-controls button{padding-inline:9px}
+ .online #leaderboard{padding:16px 12px}
+}
+@media(max-width:800px){
+ #game.online{width:min(100%,470px)}
+ .online .panels{grid-template-columns:minmax(0,1fr)}
+ .online h1{margin:10px 0}
+ .online .play{padding:14px 10px}
+ .online section{width:min(100%,390px)}
+ .online .players{gap:6px}
+ .online .players>div{font-size:.85rem;gap:2px;padding:5px 6px 5px 2px}
+ .online .players b,.online .players svg{width:22px}
+ .online .players strong{font-size:.95rem}
+ .online .options button{padding:9px 12px;font-size:.85rem}
+ .online #connection{font-size:.84rem}
+}
+@media(max-width:350px){
+ .online .invite-controls button{padding-inline:5px}
+ .online .players>div{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ .players strong{grid-column:1/-1;margin:auto}
+ .players strong:empty{display:none}
 }

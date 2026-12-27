@@ -1,5 +1,5 @@
 // Public results are separate from device-only saves. Never upload historic local totals.
-const leaderboardURL='https://three-in-a-row-scores-zka683.divineridge8192.chatgpt.site'
+const leaderboardURL=location.pathname.startsWith('/play/')&&location.protocol!=='file:'?location.origin:'https://three-in-a-row-scores-zka683.divineridge8192.chatgpt.site'
 const publicCache='three-in-a-row.public.v1'
 const pendingPrefix='three-in-a-row.round.'
 const pendingRounds=new Map()
@@ -52,8 +52,11 @@ async function syncLeaderboard(){
  }
 }
 
+function newRoundId(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+}
 function publishRound(x,o,moves){
- const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('')
+ const id=newRoundId()
  const round={id,x,o,moves:[...moves]}
  pendingRounds.set(id,round)
  save(pendingPrefix+id,round)

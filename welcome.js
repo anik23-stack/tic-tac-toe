@@ -79,9 +79,80 @@ function playTone(frequency,duration=.12){
 }
 
 playerInput.addEventListener('focus',()=>playTone(523,.1),{once:true})
+const codeInput=document.querySelector('#code')
+const modeButtons=document.querySelectorAll('[data-mode]')
+const tip=document.querySelector('#room-tip')
+const problem=document.querySelector('#room-error')
+const resume=document.querySelector('#resume-room')
+const submitText=form.querySelector('.start-button span')
+const minutes=document.querySelector('#minutes')
+for(const [value,label] of Object.entries(matchSettings.times))minutes.add(new Option(label,value))
+const settings=()=>({minutes:Number(minutes.value),symbol:form.elements.symbol.value})
+let mode='local'
+function setMode(value){
+ if(form.inert)return
+ mode=value
+ for(const button of modeButtons)button.setAttribute('aria-pressed',String(button.dataset.mode===mode))
+ document.querySelector('label[for=player]').textContent=mode==='local'?'Your name · X':'Your nickname'
+ document.querySelector('label[for=opponent]').hidden=opponentInput.hidden=opponentInput.disabled=mode!=='local'
+ document.querySelector('label[for=code]').hidden=codeInput.hidden=mode!=='join'
+ codeInput.required=mode==='join'
+ tip.hidden=mode!=='create'&&mode!=='join'
+ tip.textContent=(mode==='create'&&settings().minutes?'The clock starts when your friend joins. ':'')+
+  'Match chat connects automatically. Your opponent may see your IP address.'
+ document.querySelector('#symbol-choice').hidden=mode!=='create'
+ document.querySelector('#time-choice').hidden=mode!=='create'
+ submitText.textContent={local:'Start playing',create:'Create room',join:'Join room'}[mode]
+ opponentInput.setCustomValidity('')
+ problem.hidden=true
+}
+minutes.onchange=()=>setMode(mode)
+modeButtons.forEach(button=>button.onclick=()=>setMode(button.dataset.mode))
+const invited=rooms.normalize(new URLSearchParams(location.search).get('join')||'')
+if(rooms.valid(invited)){
+ codeInput.value=invited
+ setMode('join')
+}
+if(rooms.last()){
+ resume.hidden=false
+ resume.textContent='Resume room '+rooms.last()
+ resume.onclick=()=>startOnline('sync',rooms.last())
+}
+async function startOnline(action,code){
+ if(form.inert)return
+ problem.hidden=true
+ form.inert=true
+ resume.disabled=true
+ soundToggle.disabled=true
+ submitText.textContent='Connecting…'
+ const music=document.querySelector('#music')
+ music.volume=.15
+ if(!soundMuted&&action!=='sync')music.play().catch(()=>{})
+ let session
+ try{
+  session=await rooms.enter(action,playerInput.value.trim(),code,settings())
+ }catch(error){
+  music.pause()
+  form.inert=false
+  resume.disabled=soundToggle.disabled=false
+  setMode(mode)
+  problem.textContent=error.message
+  problem.hidden=false
+  if(!rooms.last())resume.hidden=true
+  if(location.hash.startsWith('#room='))history.replaceState(null,'',location.href.split('#')[0])
+  return
+ }
+ const state=session.state
+ saveProfile(state[state.side],opponentInput.value.trim(),soundMuted)
+ const hash='#room='+state.code
+ if(location.hash!==hash)history.pushState(null,'',hash)
+ const animate=!matchMedia('(prefers-reduced-motion: reduce)').matches && action!=='sync'
+ await showGame(loadGameStyle(),state.X,state.O,false,animate,session)
+}
+
 form.addEventListener('submit',async event=>{
  const name=playerInput.value.trim()
- const opponent=opponentInput.value.trim()
+ const opponent=mode==='local'?opponentInput.value.trim():''
  if(opponent && playerKey(name)===playerKey(opponent)){
   event.preventDefault()
   opponentInput.setCustomValidity('Please choose two different names.')
@@ -96,6 +167,7 @@ form.addEventListener('submit',async event=>{
  }
  event.preventDefault()
  if(form.inert)return
+ if(mode!=='local')return startOnline(mode,codeInput.value)
  saveProfile(name,opponent,soundMuted)
  form.inert=true
  soundToggle.disabled=true
@@ -106,7 +178,7 @@ form.addEventListener('submit',async event=>{
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
  const ready=loadGameStyle()
  if(!reduced){
-  loadPhotos()
+  if(!location.pathname.startsWith('/play/'))loadPhotos()
   await Promise.race([playback,wait(600)])
   await playIntro(name)
  }
@@ -125,7 +197,7 @@ function loadGameStyle(){
  return ready
 }
 
-async function showGame(ready,name,opponent,fromWelcome,animate){
+async function showGame(ready,name,opponent,fromWelcome,animate,session=null){
  const styles=await ready
  const cut=document.querySelector('#cut')
  cut.replaceChildren()
@@ -137,7 +209,7 @@ async function showGame(ready,name,opponent,fromWelcome,animate){
  document.querySelector('#welcome-style').remove()
  document.title='Tic Tac Toe'
  document.querySelector('meta[name=theme-color]').content='#11132b'
- openGame(name,opponent,!soundMuted,fromWelcome)
+ openGame(name,opponent,!soundMuted,fromWelcome,session)
  if(animate){
   await cut.animate([{opacity:1},{opacity:0}],{duration:480,fill:'forwards'}).finished
  }
@@ -149,7 +221,9 @@ async function showGame(ready,name,opponent,fromWelcome,animate){
 
 // A local file can change its hash, but cannot push a different file path.
 window.addEventListener('popstate',()=>location.reload())
-if(location.hash==='#game'){
+if(location.hash.startsWith('#room=')){
+ startOnline('sync',location.hash.slice(6))
+}else if(location.hash==='#game'){
  const state=history.state
  showGame(loadGameStyle(),state?.name??profile.x,state?.opponent??profile.o,false,false)
 }

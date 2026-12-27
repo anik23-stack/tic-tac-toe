@@ -37,7 +37,7 @@ const lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]]
 function winningLine(moves){
  return lines.find(([a,b,c])=>moves[a] && moves[a]===moves[b] && moves[b]===moves[c])
 }
-function openGame(x,o,soundOn,fromWelcome=false){
+function openGame(x,o,soundOn,fromWelcome=false,session=null){
  const root=document.querySelector('#game')
  const music=document.querySelector('#music')
  const normalVolume=.15
@@ -94,7 +94,8 @@ function openGame(x,o,soundOn,fromWelcome=false){
  const data=readSave(gamesKey,{boards:{},scores:[]})
  let scores=readSave(publicCache,[])
  const freshBoard=()=>Array(9).fill('')
- let moves=data.boards[match] || freshBoard()
+ let moves=session?freshBoard():data.boards[match]||freshBoard()
+ let playOnline
  const complete=()=>Boolean(winningLine(moves)) || moves.every(Boolean)
  if(fromWelcome && complete())moves=freshBoard()
  const turn=()=>moves.filter(Boolean).length%2?'O':'X'
@@ -103,6 +104,10 @@ function openGame(x,o,soundOn,fromWelcome=false){
   saved.textContent=syncStatus+(localSaved?'':' · Board not saved locally')
  }
  function persist(){
+  if(session){
+   saveProfile(session.state[session.state.side],readProfile().o,!soundOn)
+   return
+  }
   data.boards[match]=moves
   localSaved=save(gamesKey,data) && saveProfile(x,o,!soundOn)
   updateStatus()
@@ -190,6 +195,7 @@ function openGame(x,o,soundOn,fromWelcome=false){
  }
  function celebrate(side){
   victory.querySelector('.winner').textContent=names[side]
+  victory.querySelector('strong').textContent=session&&side!==session.state.side?'Wins!':'You WON'
   victory.hidden=false
   shower('snow',victorySeconds)
   if(soundOn){
@@ -203,6 +209,7 @@ function openGame(x,o,soundOn,fromWelcome=false){
   const cell=document.createElement('button')
   cell.onclick=()=>{
    if(complete()||moves[i])return
+   if(session)return playOnline(i)
    if(soundOn && music.paused)music.play().catch(()=>{})
    const side=turn()
    moves[i]=side
@@ -227,19 +234,25 @@ function openGame(x,o,soundOn,fromWelcome=false){
  })
  function render(){
   const line=winningLine(moves)
-  const side=line?moves[line[0]]:turn()
+  const state=session?.state
+  const side=state?.outcome?.winner||(line?moves[line[0]]:turn())
   const done=complete()
   status.replaceChildren()
-  if(!line && done)status.textContent='It’s a draw!'
+  if(state&&(!state.X||!state.O))status.textContent='Waiting for a friend to join…'
+  else if(state?.outcome&&!state.outcome.winner)status.textContent='Draw · '+state.outcome.reason
+  else if(!line && done)status.textContent='It’s a draw!'
   else{
    status.innerHTML=mark(side)
    const label=document.createElement('span')
-   label.textContent=names[side]+(line?' wins!':'’s turn')
+   if(state?.outcome)label.textContent=names[side]+' wins · '+state.outcome.reason
+   else if(state&&side===state.side)label.textContent='Your turn'
+   else label.textContent=names[side]+(line?' wins!':'’s turn')
    status.append(label)
   }
   cells.forEach((cell,i)=>{
    if(!moves[i])cell.replaceChildren()
-   else if(!cell.firstChild)cell.innerHTML=mark(moves[i])
+   else if(cell.dataset.symbol!==moves[i])cell.innerHTML=mark(moves[i])
+   cell.dataset.symbol=moves[i]
    cell.classList.toggle('win',Boolean(line?.includes(i)))
    cell.setAttribute('aria-label','Row '+(1+Math.floor(i/3))+', column '+(i%3+1)+', '+(moves[i]||'empty'))
    cell.setAttribute('aria-disabled',String(done||!!moves[i]))
@@ -263,8 +276,34 @@ function openGame(x,o,soundOn,fromWelcome=false){
   syncStatus=message
   updateStatus()
  })
- persist()
- render()
+ if(session){
+  playOnline=startRoom(root,session,(state,before)=>{
+   const swapped=before&&before.id!==state.id
+   if(swapped){
+    endVictory()
+    stopShower?.()
+    shower('confetti')
+   }
+   names.X=state.X
+   names.O=state.O
+   moves=matchSettings.board(state.moves)
+   render()
+   if(!before)return
+   if((!before.X||!before.O)&&state.X&&state.O){
+    tone(660)
+    shower('confetti')
+   }
+   if(!swapped&&state.moves.length>before.moves.length)tone(turn()==='O'?523:392)
+   if(!before.outcome&&state.outcome){
+    if(state.outcome.winner)celebrate(state.outcome.winner)
+    else tone(330)
+    syncLeaderboard()
+   }
+  })
+ }else{
+  persist()
+  render()
+ }
 }
 
 if(document.querySelector('#game')){
