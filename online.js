@@ -114,12 +114,12 @@ function startRoom(root,session,onPosition){
  }
  function canPlay(){
   const {side,X,O,outcome,moves}=session.state
-  return Boolean(!blocked&&X&&O&&!outcome&&side===matchSettings.turn(moves.length))
+  return Boolean(!blocked&&!session.state.welcoming&&X&&O&&!outcome&&side===matchSettings.turn(moves.length))
  }
  function controls(){
   const state=session.state
   const {side,X,O,minutes,offer,outcome,rematch}=state
-  const waiting=!X||!O
+  const waiting=!X||!O||!!state.welcoming
   const pending=outcome?rematch:offer
   const incoming=pending&&pending!==side
   const identity='You play '+side+' · '+matchSettings.times[minutes]

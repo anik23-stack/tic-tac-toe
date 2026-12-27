@@ -9,7 +9,10 @@ Select Create room, enter a nickname, choose X, O or Random and set the time per
 Share the six-character code, copy an invite link or show the QR code. Your friend
 can enter the code in Join room or scan the QR with a phone camera and enter a nickname.
 
-X starts. Clocks begin when the second seat fills, and keep running if you switch tabs.
+Start playing, Create room and Join room show the personalised welcome. Select Skip intro
+to go straight to the board. A refresh or reconnect returns directly to the match.
+X starts. The clock waits for the guest’s welcome to finish or be skipped, with a
+20-second limit if they disconnect. After that, clocks keep running when you switch tabs.
 Reopen the same site in the same browser to resume. A rematch swaps the symbols and
 resets the clocks. Rooms expire after 24 hours without a move or other room action.
 

@@ -19,7 +19,10 @@ function loadPhotos(){
  }
 }
 
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)')
 function playIntro(name){
+ const reduced=reducedMotion.matches
+ if(!reduced&&location.protocol==='file:')loadPhotos()
  const cut=document.querySelector('#cut')
  const finale=cut.querySelector('.finale')
  const title=finale.querySelector('strong')
@@ -55,7 +58,7 @@ function playIntro(name){
    clearTimeout(timer)
    resolve()
   }
-  const timer=setTimeout(finish,12000)
+  const timer=setTimeout(finish,reduced?1600:12000)
   skip.onclick=finish
  })
 }
@@ -98,7 +101,7 @@ function setMode(value){
  document.querySelector('label[for=code]').hidden=codeInput.hidden=mode!=='join'
  codeInput.required=mode==='join'
  tip.hidden=mode!=='create'&&mode!=='join'
- tip.textContent=(mode==='create'&&settings().minutes?'The clock starts when your friend joins. ':'')+
+ tip.textContent=(mode==='create'&&settings().minutes?'The clock starts after the welcome. ':'')+
   'Match chat connects automatically. Your opponent may see your IP address.'
  document.querySelector('#symbol-choice').hidden=mode!=='create'
  document.querySelector('#time-choice').hidden=mode!=='create'
@@ -126,7 +129,7 @@ async function startOnline(action,code){
  soundToggle.disabled=true
  submitText.textContent='Connecting…'
  const music=document.querySelector('#music')
- music.volume=.15
+ music.volume=.35
  if(!soundMuted&&action!=='sync')music.play().catch(()=>{})
  let session
  try{
@@ -146,8 +149,10 @@ async function startOnline(action,code){
  saveProfile(state[state.side],opponentInput.value.trim(),soundMuted)
  const hash='#room='+state.code
  if(location.hash!==hash)history.pushState(null,'',hash)
- const animate=!matchMedia('(prefers-reduced-motion: reduce)').matches && action!=='sync'
- await showGame(loadGameStyle(),state.X,state.O,false,animate,session)
+ const ready=loadGameStyle()
+ const welcome=action==='create'||(action==='join'&&state.joined)
+ if(welcome)await playIntro(state[state.side])
+ await showGame(ready,state.X,state.O,false,welcome&&!reducedMotion.matches,session)
 }
 
 form.addEventListener('submit',async event=>{
@@ -170,21 +175,16 @@ form.addEventListener('submit',async event=>{
  if(mode!=='local')return startOnline(mode,codeInput.value)
  saveProfile(name,opponent,soundMuted)
  form.inert=true
+ resume.disabled=true
  soundToggle.disabled=true
  const music=document.querySelector('#music')
  music.volume=.35
- const playback=soundMuted?Promise.resolve():music.play().catch(()=>{})
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
- const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+ if(!soundMuted)music.play().catch(()=>{})
  const ready=loadGameStyle()
- if(!reduced){
-  if(!location.pathname.startsWith('/play/'))loadPhotos()
-  await Promise.race([playback,wait(600)])
-  await playIntro(name)
- }
+ await playIntro(name)
  const destination=location.protocol==='file:'?'#game':'game.html?'+new URLSearchParams({player:name,opponent})
  history.pushState({name,opponent},'',destination)
- await showGame(ready,name,opponent,true,!reduced)
+ await showGame(ready,name,opponent,true,!reducedMotion.matches)
 })
 
 function loadGameStyle(){

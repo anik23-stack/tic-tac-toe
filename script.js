@@ -239,6 +239,7 @@ function openGame(x,o,soundOn,fromWelcome=false,session=null){
   const done=complete()
   status.replaceChildren()
   if(state&&(!state.X||!state.O))status.textContent='Waiting for a friend to join…'
+  else if(state?.welcoming)status.textContent=state.side===state.welcoming?'Starting round…':'Your friend is watching the welcome…'
   else if(state?.outcome&&!state.outcome.winner)status.textContent='Draw · '+state.outcome.reason
   else if(!line && done)status.textContent='It’s a draw!'
   else{
@@ -289,7 +290,7 @@ function openGame(x,o,soundOn,fromWelcome=false,session=null){
    moves=matchSettings.board(state.moves)
    render()
    if(!before)return
-   if((!before.X||!before.O)&&state.X&&state.O){
+   if((!before.X||!before.O||before.welcoming)&&state.X&&state.O&&!state.welcoming){
     tone(660)
     shower('confetti')
    }

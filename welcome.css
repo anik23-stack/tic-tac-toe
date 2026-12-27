@@ -180,3 +180,9 @@ label small{font-weight:500;color:#b7bad7}
  .sound-toggle{margin-top:19px}
  .welcome-card .hub-link{margin-top:12px;padding-block:7px}
 }
+
+/* Keep a short, still welcome when motion is reduced. */
+@media(prefers-reduced-motion:reduce){
+ #cut .reel,#cut .sides{display:none}
+ #cut .finale{opacity:1;transform:none}
+}

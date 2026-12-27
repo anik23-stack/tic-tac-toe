@@ -42,7 +42,7 @@ const rooms=(()=>{
    try{localStorage.setItem(seatKey(code),key)}catch{}
   }
   try{
-   const state=await request({action,name,code,key,...(action==='create'?settings:{})})
+   const state=await request({action,name,code,key,intro:action==='join',...(action==='create'?settings:{})})
    return {state,key,remembered:remember(state.code,key)}
   }catch(e){
    if([403,404].includes(e.status)&&get(latest)===code){
@@ -67,7 +67,9 @@ const rooms=(()=>{
    const before=session.state
    if(!reading)report('Sending…',true)
    try{
-    const next=await request({action,move,code,key:session.key,id:before.id,revision:before.revision})
+    // Polling starts only after the welcome has finished or been skipped.
+    const ready=reading&&before.welcoming===before.side
+    const next=await request({action,move,code,key:session.key,id:before.id,revision:before.revision,ready})
     if(stopped)return
     failures=0
     if(!next.unchanged && next.revision>session.state.revision){
